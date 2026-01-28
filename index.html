@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management App</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> CMS
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </li>
+                <li class="nav-item" data-target="students">
+                    <i class="fas fa-user-graduate"></i> Students
+                </li>
+                <li class="nav-item" data-target="marks">
+                    <i class="fas fa-chart-line"></i> Marks
+                </li>
+                <li class="nav-item" data-target="faculty">
+                    <i class="fas fa-chalkboard-teacher"></i> Faculty
+                </li>
+                <li class="nav-item" style="margin-top: auto;">
+                    <i class="fas fa-cog"></i> Settings
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Overview</h1>
+                <div class="user-profile glass" style="padding: 0.5rem 1rem; border-radius: 99px;">
+                    <div class="avatar"></div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 0.9rem;">Administrator</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">System Access</div>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </div>
+            </header>
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="card glass">
+                        <h3>Total Students</h3>
+                        <div class="value">1,240</div>
+                        <div style="color: #4ade80; font-size: 0.8rem; margin-top: 5px;">+5% vs last month</div>
+                    </div>
+                    <div class="card glass">
+                        <h3>Faculty Members</h3>
+                        <div class="value">86</div>
+                        <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">Active Staff</div>
+                    </div>
+                    <div class="card glass">
+                        <h3>Average GPA</h3>
+                        <div class="value">3.4</div>
+                        <div style="color: #f87171; font-size: 0.8rem; margin-top: 5px;">-2% vs last term</div>
+                    </div>
+                    <div class="card glass">
+                        <h3>Departments</h3>
+                        <div class="value">12</div>
+                        <div style="color: var(--primary-accent); font-size: 0.8rem; margin-top: 5px;">2 New Added</div>
+                    </div>
+                </div>
+
+                <div class="glass" style="padding: 2rem; border-radius: 16px;">
+                    <h3 style="margin-bottom: 1.5rem;">Recent Activities</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div
+                            style="display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                            <div
+                                style="width: 40px; height: 40px; background: rgba(59, 130, 246, 0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Final Outcomes Released</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div
+                                style="width: 40px; height: 40px; background: rgba(236, 72, 153, 0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #f472b6;">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">New Student Registration</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">5 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS SECTION -->
+            <section id="students" class="section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2>Student Directory</h2>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> Add Student</button>
+                </div>
+
+                <div class="table-container glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- MARKS SECTION -->
+            <section id="marks" class="section">
+                <h2 style="margin-bottom: 2rem;">Student Performance</h2>
+                <div class="table-container glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Subject</th>
+                                <th>Score</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marks-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FACULTY SECTION -->
+            <section id="faculty" class="section">
+                <h2 style="margin-bottom: 2rem;">Faculty Members</h2>
+                <div class="table-container glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Position</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faculty-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
